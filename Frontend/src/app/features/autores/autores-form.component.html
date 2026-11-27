@@ -1,0 +1,24 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Editar' : 'Nuevo' }} autor</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    <div class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre</mat-label>
+      <input matInput type="text" formControlName="Nombre" maxlength="100">
+      <mat-error>{{ errorText(form.controls['Nombre']) }}</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Pais</mat-label>
+      <input matInput type="text" formControlName="Pais" maxlength="60">
+      <mat-error>{{ errorText(form.controls['Pais']) }}</mat-error>
+    </mat-form-field>
+    </div>
+    <p class="form-error" *ngIf="serverMessage">{{ serverMessage }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancelar</button>
+    <button mat-flat-button color="primary" type="submit" [disabled]="saving">Guardar</button>
+  </mat-dialog-actions>
+</form>
